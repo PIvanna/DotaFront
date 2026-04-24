@@ -1,0 +1,55 @@
+/** Map common Dota pro scene country names to ISO 3166-1 alpha-2; fallback UN for CountryFlag. */
+const NAME_TO_CODE: Record<string, string> = {
+  Russia: 'RU',
+  Ukraine: 'UA',
+  China: 'CN',
+  'United States': 'US',
+  USA: 'US',
+  Germany: 'DE',
+  Philippines: 'PH',
+  Peru: 'PE',
+  Brazil: 'BR',
+  'South Korea': 'KR',
+  Korea: 'KR',
+  Sweden: 'SE',
+  Denmark: 'DK',
+  Finland: 'FI',
+  France: 'FR',
+  'United Kingdom': 'GB',
+  UK: 'GB',
+  Poland: 'PL',
+  Romania: 'RO',
+  Malaysia: 'MY',
+  Australia: 'AU',
+  Canada: 'CA',
+  Kazakhstan: 'KZ',
+  Uzbekistan: 'UZ',
+  Bulgaria: 'BG',
+  Jordan: 'JO',
+  Lebanon: 'LB',
+  'North Macedonia': 'MK',
+  Moldova: 'MD',
+  Singapore: 'SG',
+  Japan: 'JP',
+  Indonesia: 'ID',
+  Pakistan: 'PK',
+  'Myanmar (Burma)': 'MM',
+  Vietnam: 'VN',
+  Thailand: 'TH',
+  Argentina: 'AR',
+  Mexico: 'MX',
+  'Czech Republic': 'CZ',
+  Norway: 'NO',
+  Netherlands: 'NL',
+  Israel: 'IL',
+  Turkey: 'TR',
+  'South Africa': 'ZA',
+  'New Zealand': 'NZ',
+};
+
+export function countryNameToCode(name: string): string {
+  const t = name.trim();
+  if (!t) return 'UN';
+  if (t.length === 2 && /^[A-Za-z]{2}$/.test(t)) return t.toUpperCase();
+  return NAME_TO_CODE[t] ?? 'UN';
+}
