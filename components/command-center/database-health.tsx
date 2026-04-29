@@ -24,7 +24,6 @@ interface DatabaseHealthProps {
   totalPlayers: number;
   newMatchesWeek: number;
   matchInflow: MatchInflowData[];
-  /** Підсвітка «Trending», коли за тиждень додалося багато матчів. */
   matchesTrending?: boolean;
 }
 

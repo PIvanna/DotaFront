@@ -106,7 +106,6 @@ export function SyncHubProvider({ children }: SyncHubProviderProps) {
   const [databaseClear, setDatabaseClear] = useState<DatabaseClearState>(initialDatabaseClear);
   const [databaseSeed, setDatabaseSeed] = useState<DatabaseSeedState>(initialDatabaseSeed);
 
-  /** Під час clear DB: усі події з хаба ігноруються; setMlTrainFromClient теж (виключення — внутрішнє setMlTrain у begin). */
   const blockAllHubWhileClearDbRef = useRef(false);
   const connectionRef = useRef<signalR.HubConnection | null>(null);
 

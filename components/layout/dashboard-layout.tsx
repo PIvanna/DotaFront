@@ -8,7 +8,6 @@ interface DashboardLayoutProps {
   description?: string;
 }
 
-/** Обгортка контенту сторінки (заголовок + діти). Навігацію задає AuthLayout / окремі шаблони. */
 export function DashboardLayout({ children, title, description }: DashboardLayoutProps) {
   return (
     <>

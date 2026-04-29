@@ -4,7 +4,6 @@ export function hubKey(type: string): string {
   return type.trim().replace(/\s+/g, '').toLowerCase();
 }
 
-/** "60% - Текст" → 60 */
 export function percentFromStatusPrefix(text: string): number | undefined {
   const m = text.trim().match(/^\s*(\d{1,3})\s*%/);
   if (!m) return undefined;
@@ -37,7 +36,6 @@ function parseNumericProgress(val: unknown): number | undefined {
   return undefined;
 }
 
-/** Живий прогрес ручної синхронізації: { syncType, status: "60% - ..." } або progress */
 export function parseManualSyncLivePayload(
   raw: unknown
 ): { syncType: string; statusLine: string; percent: number } | null {
@@ -83,7 +81,6 @@ export function parseManualSyncLivePayload(
   return { syncType: st.trim(), statusLine: line, percent: pct };
 }
 
-/** Рядок стану авто-синку (без префікса "NN% — …" для ручного прогресу) */
 export function parseApiSyncStatusRowPatch(
   raw: unknown
 ): (Partial<ApiSyncStatus> & { syncType: string }) | null {

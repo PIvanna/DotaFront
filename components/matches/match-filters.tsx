@@ -80,7 +80,7 @@ export function MatchFilters({ teamLookup, tournaments, onApply }: MatchFiltersP
 
   return (
     <div className="rounded-xl border border-border/50 bg-card/50 p-4 backdrop-blur-sm">
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-end">
+      <div className="flex flex-col gap-4 xl:flex-row xl:items-end">
         <div className="min-w-[200px] flex-1">
           <label className="mb-2 block text-xs font-medium uppercase tracking-wider text-muted-foreground">
             Team
@@ -162,7 +162,7 @@ export function MatchFilters({ teamLookup, tournaments, onApply }: MatchFiltersP
           </Select>
         </div>
 
-        <div className="flex min-w-[280px] flex-1 gap-2">
+        <div className="flex min-w-0 flex-1 gap-2 xl:min-w-[320px] xl:max-w-[420px]">
           <div className="flex-1">
             <label className="mb-2 block text-xs font-medium uppercase tracking-wider text-muted-foreground">
               From
@@ -193,10 +193,10 @@ export function MatchFilters({ teamLookup, tournaments, onApply }: MatchFiltersP
           </div>
         </div>
 
-        <div className="flex gap-2">
+        <div className="flex w-full flex-wrap gap-2 xl:w-auto xl:flex-nowrap">
           <Button
             onClick={handleApply}
-            className="bg-primary text-primary-foreground shadow-[0_0_15px_rgba(0,212,255,0.3)] hover:bg-primary/90"
+            className="w-full bg-primary text-primary-foreground shadow-[0_0_15px_rgba(0,212,255,0.3)] hover:bg-primary/90 sm:w-auto"
           >
             <Search className="mr-2 h-4 w-4" />
             Apply
@@ -205,7 +205,7 @@ export function MatchFilters({ teamLookup, tournaments, onApply }: MatchFiltersP
             <Button
               variant="outline"
               onClick={handleClear}
-              className="border-border/50 text-muted-foreground hover:text-foreground"
+              className="w-full border-border/50 text-muted-foreground hover:text-foreground sm:w-auto"
             >
               <X className="mr-2 h-4 w-4" />
               Clear

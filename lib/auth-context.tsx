@@ -107,7 +107,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     try {
       await apiLogout();
     } catch {
-      // сесія вже знищена / бек недоступний — так само виходимо локально
     }
     if (typeof window !== 'undefined') {
       localStorage.removeItem('auth_token');

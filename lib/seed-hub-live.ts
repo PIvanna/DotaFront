@@ -4,7 +4,6 @@ function normalizeSeedSyncType(value: string) {
   return value.replace(/\s+/g, '').toLowerCase();
 }
 
-/** 0–100% */
 function parsePercentValue(val: unknown): number | undefined {
   if (val == null) return undefined;
   let n: number;
@@ -22,9 +21,7 @@ function parsePercentValue(val: unknown): number | undefined {
   return n;
 }
 
-/**
- * Парсить подію сидіння (InitialSeed тощо) з ReceiveSyncUpdate.
- */
+
 export function parseInitialSeedHubPayload(raw: unknown): SeedProgressPatch | null {
   let obj: unknown = raw;
   if (typeof raw === 'string') {
@@ -78,7 +75,6 @@ export function parseInitialSeedHubPayload(raw: unknown): SeedProgressPatch | nu
   return out;
 }
 
-/** "10% - Текст" → 10 */
 export function percentFromTaskPrefix(text: string): number | undefined {
   const m = text.trim().match(/^\s*(\d{1,3})\s*%/);
   if (!m) return undefined;

@@ -868,27 +868,27 @@ export default function PredictionsPage() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-white">
             <History className="h-5 w-5 text-slate-400" />
-            Останні прогнози
+            Recent predictions
           </CardTitle>
           <CardDescription className="text-slate-500">
-            Локальна історія (sessionStorage).
+            Local history (sessionStorage).
           </CardDescription>
         </CardHeader>
         <CardContent>
           {predHistory.length === 0 ? (
-            <p className="text-sm text-slate-500">Ще немає збережених прогнозів.</p>
+            <p className="text-sm text-slate-500">No saved predictions yet.</p>
           ) : (
             <div className="overflow-x-auto rounded-md border border-slate-700/50">
               <Table>
                 <TableHeader>
                   <TableRow className="border-slate-700">
-                    <TableHead className="w-[150px] text-slate-400">Час</TableHead>
-                    <TableHead className="text-slate-400">Команда 1</TableHead>
-                    <TableHead className="text-slate-400">Команда 2</TableHead>
+                    <TableHead className="w-[150px] text-slate-400">Time</TableHead>
+                    <TableHead className="text-slate-400">Team 1</TableHead>
+                    <TableHead className="text-slate-400">Team 2</TableHead>
                     <TableHead className="text-right text-slate-400">% 1</TableHead>
                     <TableHead className="text-right text-slate-400">% 2</TableHead>
                     <TableHead className="text-right text-slate-400">Conf</TableHead>
-                    <TableHead className="text-slate-400">Модель</TableHead>
+                    <TableHead className="text-slate-400">Model</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
